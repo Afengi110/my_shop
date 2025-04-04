@@ -1,0 +1,13 @@
+{% extends 'main/ficha.html' %}
+{% load static %}
+{% block title %}goods page{% endblock %}
+
+{%block content%}
+<div class="mid">
+  <div class="product_lt">
+<img src="{{ lap.image.url }}" alt="{{ lap.laptop_name }}">
+  <h3>{{ lap.brand }}, {{ lap.laptop_name }}</h3>
+  <button class="btn btn-warning btn-sm">Price: {{ lap.price }} ₽ | Rating: {{ lap.rating }}</button>
+    </div>
+</div>
+{%endblock%}

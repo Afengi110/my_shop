@@ -1,0 +1,83 @@
+    html, body {
+      height: 100%;
+      background:#2c2c2c;
+    }
+
+aside{
+float:left;
+background:#181818;
+width:20%;
+height:100%;
+color:#4169E1;
+border:3px solid #B22222;
+padding-top: 1px;
+}
+aside img{
+width:200px;
+margin-top: 5px;
+margin-left: 5px;
+}
+aside .logo{
+font-size:25px;
+font-family: 'Cursive', sans-serif;
+font-weight:bold;
+color:#FF4500;
+}
+h3{
+margin-top:50px;
+margin-left:25%;
+
+
+}
+aside ul{
+margin-top:20px;
+margin-left:25%;
+transition:all .7s easy;
+}
+aside .btn-success{
+margin-top:20px;
+margin-left:27%;
+}
+
+aside ul li:hover,aside ul a:hover{
+color: #B22222 ;
+text-decoration:none;
+transform:scale(1.05);
+}
+main .mid{
+float: left;
+color:#fff;
+margin-top:100px;
+text-align:center;
+width:75%;
+}
+main .mid h1{font-size:50;}
+main .mid p{
+max-width:400px;
+margin: 20px auto;
+}
+.product_lt {
+    border: 1px solid #ddd;
+    background:#4E4E4E;
+    padding: 10px;
+    margin: 10px;
+    display: inline-block;
+    text-align: center;
+    width: 200px;
+}
+
+.product_lt img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+
+.product_lt h3 {
+    font-size: 18px;
+    height:50px;
+    margin: 5px 0;
+}
+.for_c img{
+height:150px;
+width:250px;
+}

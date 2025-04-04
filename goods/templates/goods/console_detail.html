@@ -1,0 +1,14 @@
+{% extends 'main/ficha.html' %}
+{% load static %}
+{% block title %}goods page{% endblock %}
+
+{%block content%}
+<div class="mid">
+  <div class="product_lt">
+<img src="{{ console_d.image.url }}" alt="{{ console_d.console_name }}">
+  <h3>{{ console_d.con_creator }}, {{ console_d.console_name }}</h3>
+  <button class="btn btn-warning btn-sm">Price: {{ console_d.price }} ₽ | Rating: {{ console_d.rating }}</button>
+      <h6>{{console_d.characteristics}}</h6>
+    </div>
+</div>
+{%endblock%}

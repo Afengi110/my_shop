@@ -1,0 +1,32 @@
+{% extends 'main/ficha.html' %}
+{% load static %}
+{% block title %}catalog{% endblock %}
+
+{%block content%}
+<div class ='mid' >
+    <h1>Catalog</h1>
+
+    <div class="for_c"  style="position: relative; display: inline-block;height:150px;" >
+    <img src="{% static 'main/img/laptop/download.jpg' %}" alt="Laptop">
+    <a href="{% url 'laptop' %}" class="btn btn-warning" style="position: absolute; top: 5px; right: 5px;">
+        choose one
+    </a>
+
+    </div>
+        <div class="for_c" style="position: relative; display: inline-block;height:150px;" >
+    <img src="{% static 'main/img/console/PS_5.jpg' %}" alt="Console">
+    <a href="{% url 'console' %}" class="btn btn-warning" style="position: absolute; top: 5px; right: 5px;">
+        choose one
+    </a>
+    </div>
+
+            <div class="for_c" style="position: relative; display: inline-block;height:150px;" >
+    <img src="{% static 'main/img/phone/iphone13M.jpg' %}" alt="Phone">
+    <a href="{% url 'phone' %}" class="btn btn-warning" style="position: absolute; top: 5px; right: 5px;">
+        choose one
+    </a>
+    </div>
+
+
+
+{%endblock%}

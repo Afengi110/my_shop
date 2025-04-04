@@ -1,0 +1,14 @@
+{% extends 'main/ficha.html' %}
+{% load static %}
+{% block title %}goods page{% endblock %}
+
+{%block content%}
+<div class="mid">
+  <div class="product_lt">
+<img src="{{ phone_d.image.url }}" alt="{{ phone_d.phone_name }}">
+  <h3>{{ phone_d.phone_creator }}, {{ phone_d.phone_name }}</h3>
+  <button class="btn btn-warning btn-sm">Price: {{ phone_d.price }} ₽ | Rating: {{ phone_d.rating }}</button>
+      <h6>{{phone_d.characteristics}}</h6>
+    </div>
+</div>
+{%endblock%}

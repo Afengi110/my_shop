@@ -1,0 +1,17 @@
+{% extends 'main/ficha.html' %}
+{% block title %}register{% endblock %}
+{%block content%}
+<div class ='mid' >
+<h2>Enter</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit"class="btn btn-success">Enter</button>
+    {% load static %}
+    <br>
+    <br>
+    <a href="{% url 'register' %}">Login</a>
+
+</form>
+
+{%endblock%}
