@@ -1,5 +1,7 @@
 from django.shortcuts import render
 from .models import Etblaptop,Console,Myphone
+from haystack.forms import SearchForm
+from haystack.query import SearchQuerySet
 
 # Create your views here.
 def laptop(request):
@@ -66,5 +68,18 @@ def phone_detail(request,pk):
     return render(request,'goods/phone_detail.html',{'phone_d':phone_d})
 
 """/////////////////////////////////////////////////////////////////////////////////////"""
+def search(request):
+    query = request.GET.get('q', '')
+    results = SearchQuerySet().filter(content=query) if query else []
+
+    result_with_types = [
+        {
+            'object': result.object,
+            'type': type(result.object)
+        }
+        for result in results
+    ]
+
+    return render(request, 'goods/search.html', {'results': result_with_types, 'query': query})
 
 

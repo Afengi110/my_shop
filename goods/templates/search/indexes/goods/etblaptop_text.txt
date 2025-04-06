@@ -1,0 +1,2 @@
+{{ object.brand }}
+{{ object.laptop_name }}

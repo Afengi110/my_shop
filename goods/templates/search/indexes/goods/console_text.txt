@@ -1,0 +1,2 @@
+{{ object.con_creator }}
+{{ object.console_name }}

@@ -1,0 +1,2 @@
+                        {{ object.phone_creator }}
+                        {{ object.phone_name }}

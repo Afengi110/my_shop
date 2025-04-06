@@ -9,7 +9,7 @@ class Etblaptop(models.Model):
     image=models.ImageField(upload_to='main/img/laptop/')
 
     def __str__(self):
-        return self.laptop_name
+        return f"{self.brand} - {self.laptop_name} - {self.price} - {self.rating}-{self.image}"
 
 class Console(models.Model):
     con_creator=models.CharField('creator',max_length=50)
@@ -19,7 +19,7 @@ class Console(models.Model):
     characteristics=models.CharField(' characteristics',max_length=500)
     image = models.ImageField(upload_to='main/img/console/')
     def __str__(self):
-        return self.console_name
+        return f"{self.con_creator}-{self.console_name}- {self.price} - {self.rating}-{self.image}"
 
 class Myphone(models.Model):
     phone_creator=models.CharField('creator',max_length=50)
@@ -29,4 +29,4 @@ class Myphone(models.Model):
     characteristics=models.CharField('characteristics',max_length=500)
     image = models.ImageField(upload_to='main/img/phone/')
     def __str__(self):
-        return self.phone_name
+        return f"{self.phone_creator}-{self.phone_name}- {self.price} - {self.rating}-{self.image}"
