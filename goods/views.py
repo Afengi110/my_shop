@@ -75,11 +75,12 @@ def search(request):
     result_with_types = [
         {
             'object': result.object,
-            'type': type(result.object)
+            'type': type(result.object).__name__.strip()
         }
         for result in results
     ]
 
-    return render(request, 'goods/search.html', {'results': result_with_types, 'query': query})
-
-
+    return render(request, 'goods/search.html', {
+        'results': result_with_types,
+        'query': query,
+    })

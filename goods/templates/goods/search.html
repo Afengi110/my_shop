@@ -3,39 +3,43 @@
 
 {%block content%}
 <!-- search.html -->
-<form method="get" action="{% url 'search' %}">
-    <input type="text" name="q" placeholder="Search..." value="{{ query }}">
-    <input type="submit" value="Search">
+
 </form>
 <div class="mid">
+    <div class="product_lt">
 {% if query %}
     <h2>Results for "{{ query }}"</h2>
-    <div class="product_lt">
     {% if results %}
+    {% for result in results %}
+    <hr>
+
+{% endfor %}
 
 
-        <ul>
             {% for result in results %}
-                <li>
-                    <h3>{{ result.object }}</h3>
 
-                    {% if result.type == goods.Etblaptop %}
+
+
+                    {% if result.type == "Etblaptop" %}
                         <img src="{{ result.object.image.url }}" alt="{{ result.object.laptop_name}}">
                         <h3>{{ result.object.brand }} - {{ result.object.laptop_name }}</h3>
-                        <button class="btn btn-warning btn-sm">{{ result.object.price }} ₽ | Rating: {{ result.object.rating }}</button>
-                    {% elif result.type == goods.Myphone %}
+                        <a href="{% url 'laptop_detail' result.object.id %}">
+                        <button class="btn btn-warning btn-sm">Price:{{ result.object.price }} ₽ | Rating: {{ result.object.rating }}</button></a>
+                    {% elif result.type == "Myphone" %}
                         <img src="{{ result.object.image.url }}" alt="{{ result.object.phone_name}}">
                         <p>{{ result.object.phone_creator }} - {{ result.object.phone_name }}-{{ result.object.price }}</p>
-                        <button class="btn btn-warning btn-sm">{{ result.object.price }} ₽ | Rating: {{ result.object.rating }}</button>
-                    {% elif result.type == goods.Console %}
+                        <a href="{% url 'phone_detail' result.object.id %}">
+                        <button class="btn btn-warning btn-sm">Price:{{ result.object.price }} ₽ | Rating: {{ result.object.rating }}</button></a>
+                    {% elif result.type == "Console" %}
                         <img src="{{ result.object.image.url }}" alt="{{ result.object.console_name }}">
                         <h3>{{ result.object.console_creator }} - {{ result.object.console_name }}</h3>
-                        <button class="btn btn-warning btn-sm">{{ result.object.price }} ₽ | Rating: {{ result.object.rating }}</button>
+                        <a href="{% url 'console_detail' result.object.id %}">
+                        <button class="btn btn-warning btn-sm">Price:{{ result.object.price }} ₽ | Rating: {{ result.object.rating }}</button></a>
                     {% endif %}
 
-                </li>
+
             {% endfor %}
-        </ul>
+
     {% else %}
         <p>No results found.</p>
     {% endif %}
