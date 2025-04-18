@@ -36,6 +36,7 @@ INSTALLED_APPS = [
     'login',
     'user',
     'haystack',
+    'cart',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',

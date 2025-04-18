@@ -7,7 +7,9 @@
   <div class="product_lt">
 <img src="{{ lap.image.url }}" alt="{{ lap.laptop_name }}">
   <h3>{{ lap.brand }}, {{ lap.laptop_name }}</h3>
-  <button class="btn btn-warning btn-sm">Price: {{ lap.price }} ₽ | Rating: {{ lap.rating }}</button>
+<a href="{% url 'add_to_cart' model='etblaptop' object_id=lap.id %}" class="btn btn-warning btn-sm">
+    Price: {{ lap.price }} ₴ | Rating: {{ lap.rating }}
+</a>
     </div>
 </div>
 {%endblock%}

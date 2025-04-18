@@ -19,7 +19,7 @@
   <ul>
    <a href="{% url 'home' %}"><li>Home page</li></a>
    <a href="{% url 'catalog' %}"><li>catalog</li></a>
-   <a href="{% url 'search' %}"><li>add something</li></a>
+   <a href="{% url 'cart_detail' %}"><li>Cart</li></a>
   </ul>
   <form method="get" action="{% url 'search' %}" style="display:inline;">
   <input type="text" name="q" placeholder="Search..." value="{{ request.GET.q }}">

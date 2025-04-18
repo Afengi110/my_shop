@@ -3,17 +3,11 @@
 
 {%block content%}
 <!-- search.html -->
-
-</form>
 <div class="mid">
+</form>
     <div class="product_lt">
 {% if query %}
     <h2>Results for "{{ query }}"</h2>
-    {% if results %}
-    {% for result in results %}
-    <hr>
-
-{% endfor %}
 
 
             {% for result in results %}
@@ -24,17 +18,17 @@
                         <img src="{{ result.object.image.url }}" alt="{{ result.object.laptop_name}}">
                         <h3>{{ result.object.brand }} - {{ result.object.laptop_name }}</h3>
                         <a href="{% url 'laptop_detail' result.object.id %}">
-                        <button class="btn btn-warning btn-sm">Price:{{ result.object.price }} ₽ | Rating: {{ result.object.rating }}</button></a>
+                        <button class="btn btn-warning btn-sm">Price:{{ result.object.price }} ₴ | Rating: {{ result.object.rating }}</button></a>
                     {% elif result.type == "Myphone" %}
                         <img src="{{ result.object.image.url }}" alt="{{ result.object.phone_name}}">
                         <p>{{ result.object.phone_creator }} - {{ result.object.phone_name }}-{{ result.object.price }}</p>
                         <a href="{% url 'phone_detail' result.object.id %}">
-                        <button class="btn btn-warning btn-sm">Price:{{ result.object.price }} ₽ | Rating: {{ result.object.rating }}</button></a>
+                        <button class="btn btn-warning btn-sm">Price:{{ result.object.price }} ₴ | Rating: {{ result.object.rating }}</button></a>
                     {% elif result.type == "Console" %}
                         <img src="{{ result.object.image.url }}" alt="{{ result.object.console_name }}">
                         <h3>{{ result.object.console_creator }} - {{ result.object.console_name }}</h3>
                         <a href="{% url 'console_detail' result.object.id %}">
-                        <button class="btn btn-warning btn-sm">Price:{{ result.object.price }} ₽ | Rating: {{ result.object.rating }}</button></a>
+                        <button class="btn btn-warning btn-sm">Price:{{ result.object.price }} ₴ | Rating: {{ result.object.rating }}</button></a>
                     {% endif %}
 
 
@@ -42,7 +36,7 @@
 
     {% else %}
         <p>No results found.</p>
-    {% endif %}
+
 {% endif %}
 </div>
 </div>

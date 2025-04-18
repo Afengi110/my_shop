@@ -7,7 +7,9 @@
   <div class="product_lt">
 <img src="{{ phone_d.image.url }}" alt="{{ phone_d.phone_name }}">
   <h3>{{ phone_d.phone_creator }}, {{ phone_d.phone_name }}</h3>
-  <button class="btn btn-warning btn-sm">Price: {{ phone_d.price }} ₽ | Rating: {{ phone_d.rating }}</button>
+<a href="{% url 'add_to_cart' model='myphone' object_id=phone_d.id %}" class="btn btn-warning btn-sm">
+    Price: {{ phone_d.price }} ₴ | Rating: {{ phone_d.rating }}
+</a>
       <h6>{{phone_d.characteristics}}</h6>
     </div>
 </div>

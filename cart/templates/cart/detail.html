@@ -1,0 +1,26 @@
+{% extends 'main/ficha.html' %}
+{% block title %}cart page{% endblock %}
+
+{%block content%}
+<div class="mid">
+  {% if cart.items.all %}
+
+<ul>
+  {% for item in cart.items.all %}
+    <li>
+      <img src="{{ item.content_object.image.url }}" alt="{{ item.content_object }}" width="150">
+      {{ item.content_object }} — {{ item.quantity }} шт. — {{ item.content_object.price }} ₴
+      <a href="{% url 'remove_from_cart' item_id=item.id %}" class="btn btn-sm btn-danger">delete</a>
+    </li>
+  {% endfor %}
+</ul>
+
+  {% else %}
+  <p>The cart is empty</p>
+{% endif %}
+
+<p><strong>Total:</strong> {{ cart.total_price }} ₴</p>
+
+</div>
+
+{%endblock%}

@@ -3,11 +3,14 @@
 {% block title %}goods page{% endblock %}
 
 {%block content%}
+
 <div class="mid">
   <div class="product_lt">
 <img src="{{ console_d.image.url }}" alt="{{ console_d.console_name }}">
   <h3>{{ console_d.con_creator }}, {{ console_d.console_name }}</h3>
-  <button class="btn btn-warning btn-sm">Price: {{ console_d.price }} ₽ | Rating: {{ console_d.rating }}</button>
+<a href="{% url 'add_to_cart' model='console' object_id=console_d.id %}" class="btn btn-warning btn-sm">
+    Price: {{ console_d.price }} ₴ | Rating: {{ console_d.rating }}
+</a>
       <h6>{{console_d.characteristics}}</h6>
     </div>
 </div>

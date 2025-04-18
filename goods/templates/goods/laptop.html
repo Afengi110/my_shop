@@ -16,7 +16,7 @@
         <div class="product_lt">
             <img src="{{ i.image.url }}" alt="{{ i.laptop_name }}">
             <h3>{{ i.brand }}, {{ i.laptop_name }}</h3>
-            <a href="{% url 'laptop_detail' i.id %}"><button class="btn btn-warning btn-sm">Price: {{ i.price }} ₽ | Rating: {{ i.rating }}</button></a>
+            <a href="{% url 'laptop_detail' i.id %}"><button class="btn btn-warning btn-sm">Price: {{ i.price }} ₴ | Rating: {{ i.rating }}</button></a>
         </div>
     {% endfor %}
 </div>
