@@ -15,7 +15,7 @@ def laptop(request):
     elif sort_by == 'rating_desc':
         order = '-rating'
     else:
-        order = 'price'  # Значение по умолчанию
+        order = 'price'
 
     products = Etblaptop.objects.all().order_by(order)
     return render(request, 'goods/laptop.html', {'products': products})
@@ -60,7 +60,7 @@ def phone(request):
         order = '-rating'
     else:
         order = 'price'
-    show_p=Myphone.objects.all().order_by(order)
+    show_p=Myphone.sdobjects.all().order_by(order)
     return render(request,'goods/phone.html',{'show_p':show_p})
 
 def phone_detail(request,pk):

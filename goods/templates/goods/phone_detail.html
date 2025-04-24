@@ -4,13 +4,16 @@
 
 {%block content%}
 <div class="mid">
-  <div class="product_lt">
-<img src="{{ phone_d.image.url }}" alt="{{ phone_d.phone_name }}">
+    {% load resize_filters %}
+<div class="image-object-container">
+<img src="{{ phone_d.image|enlarge_image:2 }}" alt="{{ phone_d.phone_name }}">
+    <div class="object-info">
   <h3>{{ phone_d.phone_creator }}, {{ phone_d.phone_name }}</h3>
 <a href="{% url 'add_to_cart' model='myphone' object_id=phone_d.id %}" class="btn btn-warning btn-sm">
     Price: {{ phone_d.price }} ₴ | Rating: {{ phone_d.rating }}
 </a>
       <h6>{{phone_d.characteristics}}</h6>
-    </div>
+        </div>
+</div>
 </div>
 {%endblock%}

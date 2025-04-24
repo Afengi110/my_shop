@@ -1,5 +1,6 @@
-{% load static %}
 <!DOCTYPE html>
+{% load static %}
+
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -18,8 +19,8 @@
   <h3>Navigation</h3>
   <ul>
    <a href="{% url 'home' %}"><li>Home page</li></a>
-   <a href="{% url 'catalog' %}"><li>catalog</li></a>
-   <a href="{% url 'cart_detail' %}"><li>Cart</li></a>
+   <a href="{% url 'catalog' %}"><li>Catalog</li></a>
+   <a href="{% url 'cart_detail' %}"><li>🛒Cart</li></a>
   </ul>
   <form method="get" action="{% url 'search' %}" style="display:inline;">
   <input type="text" name="q" placeholder="Search..." value="{{ request.GET.q }}">
