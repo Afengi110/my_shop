@@ -31,6 +31,42 @@
 {% else %}
     <a href="{% url 'login' %}"><button class="btn btn-success"><li>Login/Sign In</li></button></a>
 {% endif %}
+<div id="google_translate_element" class="translate-wrapper"></div>
+<style>
+/* Центрируем родительский блок */
+.translate-wrapper {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0;
+  margin-right:75px;
+}
+
+/* Стилизация выпадающего списка */
+.goog-te-combo {
+  width: 120px !important; /* Пример: уменьшено вдвое */
+  padding: 15px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+/* Убираем лишние элементы */
+.goog-te-gadget span,
+.goog-logo-link {
+  display: none !important;
+}
+</style>
+<script type="text/javascript">
+  function googleTranslateElementInit() {
+    new google.translate.TranslateElement(
+      { pageLanguage: 'en', includedLanguages: 'en,de,uk', layout: google.translate.TranslateElement.InlineLayout.SIMPLE },
+      'google_translate_element'
+    );
+  }
+</script>
+
+<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
 </aside>
 
 <main>

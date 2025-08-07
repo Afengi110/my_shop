@@ -5,9 +5,9 @@ from .models import CartItem
 from .models import  Cart
 from .utils import get_or_create_cart
 from django.contrib import messages
+
 def add_to_cart(request, model, object_id):
     content_type = get_object_or_404(ContentType, model=model)
-    product = content_type.get_object_for_this_type(id=object_id)
     cart = get_or_create_cart(request)
 
     item, created = CartItem.objects.get_or_create(
@@ -15,18 +15,23 @@ def add_to_cart(request, model, object_id):
         content_type=content_type,
         object_id=object_id
     )
+    if not request.user.is_authenticated:
+        return redirect('login')
     if not created:
         item.quantity += 1
         item.save()
+
 
     return redirect('cart_detail')
 
 def cart_detail(request):
     cart = get_object_or_404(Cart, user=request.user)
 
+
     total = 0
     for item in cart.items.all():
         total += item.quantity * item.content_object.price
+
 
     context = {
         'cart': cart,
@@ -51,3 +56,4 @@ def purchase(request):
         return redirect('home')
 
     return render(request, 'cart/purchase.html', {'cart': cart})
+

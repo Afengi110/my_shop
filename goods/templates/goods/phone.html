@@ -3,13 +3,33 @@
 
 {%block content%}
 <div class ='mid' >
-     <select onchange="window.location.href=this.value;">
-    <option>sort type</option>
-    <option value="?sort=price_asc">price ↑</option>
-    <option value="?sort=price_desc">price ↓</option>
-    <option value="?sort=rating_asc">rating ↑</option>
-    <option value="?sort=rating_desc">rating ↓</option>
-    </select>
+ <button id="toggleMenu">☰ Filter</button>
+
+<div id="filterMenu" class="hidden">
+    <form method="get">
+        <input type="number" name="min_price" placeholder="Min price">
+        <input type="number" name="max_price" placeholder="Max price">
+        <input type="number" name="min_rating" placeholder="Min rating">
+        <input type="number" name="max_rating" placeholder="Max rating">
+        <select name="sort">
+            <option value="price_asc">Price ↑</option>
+            <option value="price_desc">Price ↓</option>
+            <option value="rating_asc">Rating ↑</option>
+            <option value="rating_desc">Rating ↓</option>
+        </select>
+        <button type="submit" class="btn btn-success">Apply</button>
+
+    </form>
+    <script>
+document.addEventListener("DOMContentLoaded", function() {
+    document.getElementById("toggleMenu").addEventListener("click", function () {
+        var menu = document.getElementById("filterMenu");
+        menu.style.display = menu.style.display === "none" ? "block" : "none";
+    });
+});
+</script>
+
+</div>
     <h1>Shop Page</h1>
   {% for i in show_p %}
         <div class="product_lt">
